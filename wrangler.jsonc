@@ -1,0 +1,10 @@
+// Cloudflare Workers config: serves the built app/ folder as static assets (no Worker script).
+// "name" must match the Worker's name in the Cloudflare dashboard, or Workers Builds fails.
+{
+  "name": "waterford-snap",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./app",
+    "not_found_handling": "single-page-application"
+  }
+}

@@ -1,5 +1,5 @@
 // Writes app/config.js from the CAMERA_KIT_API_TOKEN environment variable at build time,
-// so the app can be hosted as static files (e.g. Cloudflare Pages).
+// so the app can be hosted as static files (Cloudflare Workers static assets or Pages).
 // When the variable isn't set, no file is written and server.js serves /config.js instead.
 const fs = require("fs");
 const path = require("path");
@@ -8,8 +8,9 @@ const token = process.env.CAMERA_KIT_API_TOKEN;
 const target = path.join(__dirname, "..", "app", "config.js");
 
 if (!token) {
-  if (process.env.CF_PAGES) {
-    console.error("CAMERA_KIT_API_TOKEN is not set. Add it under Settings > Environment variables in Cloudflare Pages.");
+  // Fail on Cloudflare builds (Pages or Workers Builds), where nothing else would serve /config.js.
+  if (process.env.CF_PAGES || process.env.WORKERS_CI) {
+    console.error("CAMERA_KIT_API_TOKEN is not set. In Cloudflare, add it under Settings > Build > Build variables and secrets, then redeploy.");
     process.exit(1);
   }
   if (fs.existsSync(target)) fs.unlinkSync(target);
