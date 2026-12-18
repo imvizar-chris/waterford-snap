@@ -1,0 +1,5 @@
+node_modules
+.DS_Store
+.env
+# Old zipped copy of the Camera Kit template, not used by the app
+cameraKit.ext

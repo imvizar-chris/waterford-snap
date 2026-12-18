@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Camera kit demo</title>
+    <meta name="description" content="Camera kit demo">
+    <meta name="robots" content="noindex">
+
+    <link href="index.css" rel="stylesheet">
+    <script src="/config.js"></script>
+    <script src="./packed.js"></script>
+  </head>
+
+  <body>
+    <canvas id="canvas"></canvas>
+
+    <section id="recording_ui" class="ui fade">
+      <button id="capture_btn" type="button" aria-label="Capture"></button>
+    </section>
+
+    
+    <section id="preview" class="fade">
+      <div class="controls-row">
+        <button id="share_btn">Share</button>
+        <button id="close_btn">X</button>
+      </div>
+    </section>
+    
+  </body>
+</html>

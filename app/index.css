@@ -1,0 +1,225 @@
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  button {
+    pointer-events: all;
+  }
+
+  .fade{
+    opacity:0.0;
+    visibility: hidden;
+    transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out;
+    -moz-transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out;
+    -webkit-transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out;
+  }
+  .show{
+    opacity:1.0;
+    visibility: visible;
+  }
+  .fade:not(.show) .fade.show{
+    opacity:0.0;
+    visibility: hidden;
+  }
+
+  #output-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  #canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+
+
+#preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    padding: 20px;
+    z-index: 99999;
+    box-sizing: border-box;
+    background-color: #0000008f;
+}
+
+.controls-row {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    margin-bottom: 5px;
+    width: 100%;
+    justify-content: space-between;
+}
+
+#preview video,
+#preview img {
+  max-width: 100%;
+  max-height: calc(100vh - 120px);
+  object-fit: contain;
+}
+
+.ui {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-content: center;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+}
+
+.row {
+  display: flex;
+  flex-direction: row;
+  align-content: center;
+  justify-content: center;
+  align-items: center;
+}
+
+.menu {
+  gap: 20px;
+}
+
+.menu.top {
+  position: absolute;
+  top: 20px;
+}
+
+#capture_btn {
+  pointer-events: all;
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+
+  width: 76px;
+  height: 76px;
+  border-radius: 9999px;
+
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+
+  padding: 0;
+  cursor: pointer;
+  z-index: 1000;
+
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.05s ease;
+}
+
+#capture_btn::after {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+}
+
+#capture_btn::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 52px;
+  height: 52px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.88);
+}
+
+#capture_btn.recording {
+  border-color: rgba(255, 45, 85, 0.95);
+}
+
+#capture_btn.recording::after {
+  animation: capturePulse 0.9s ease-in-out infinite;
+  transform-origin: center;
+}
+
+#capture_btn.recording::before {
+  background: rgba(255, 45, 85, 0.98);
+  animation: captureDotPulse 0.9s ease-in-out infinite;
+}
+
+#capture_btn:active {
+  transform: translateX(-50%) scale(0.98);
+}
+
+@keyframes capturePulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+  60% {
+    transform: scale(1.12);
+    opacity: 0.35;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+}
+
+@keyframes captureDotPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  60% {
+    transform: translate(-50%, -50%) scale(0.88);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #capture_btn.recording::after,
+  #capture_btn.recording::before {
+    animation: none;
+  }
+}
+
+#share_btn, #close_btn {
+    background-color: #ffc700;
+    color: #000;
+    font-family: 'Cholin', sans-serif;
+    border-radius: 9999px; /* Full corner radius */
+    padding: 20px;
+    height: 60px;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+#share_btn:hover, #close_btn:hover {
+    background-color: #00ffff;
+}
