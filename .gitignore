@@ -3,3 +3,6 @@ node_modules
 .env
 # Old zipped copy of the Camera Kit template, not used by the app
 cameraKit.ext
+
+# Generated at build time from CAMERA_KIT_API_TOKEN
+app/config.js
